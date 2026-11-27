@@ -29,7 +29,7 @@ The installer uses [uv](https://docs.astral.sh/uv/) to install SageCode as an is
 
 ```text
 ❯ sagex --version
-sagex 1.1.0
+sagex 2.0.0
 ```
 
 ### Other ways to install
@@ -41,7 +41,7 @@ SageCode is on PyPI as [`sagex-cli`](https://pypi.org/project/sagex-cli/); the c
 | uv | `uv tool install sagex-cli` |
 | pipx | `pipx install sagex-cli` |
 | pip | `pip install sagex-cli` (into a virtual environment) |
-| A pinned version | `uv tool install sagex-cli==1.1.0`, or set `SAGEX_VERSION=1.1.0` before running the installer |
+| A pinned version | `uv tool install sagex-cli==2.0.0`, or set `SAGEX_VERSION=2.0.0` before running the installer |
 
 ## Sign in
 
@@ -116,6 +116,10 @@ sagex auth logout
 ```
 
 This signs the machine's session out on the AutoSage side **and** removes it from your keychain. If the saved credential is an access token, `logout` only removes it from the keychain: the token keeps working (a CI job may share it) until you revoke it on your profile.
+
+## Next: open the terminal app
+
+Run `sagex` on its own to open the [terminal app](/sagecode/guides/terminal-app), and type a question without `!` to ask [Sage](/sagecode/guides/sage), the AutoSage assistant.
 
 ## Update or uninstall
 

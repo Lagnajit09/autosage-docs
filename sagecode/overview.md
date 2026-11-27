@@ -24,7 +24,7 @@ import useBaseUrl from '@docusaurus/useBaseUrl';
 One install gives you two ways to work:
 
 - **Single commands**, for everyday tasks, scripting and CI: `sagex run workflow "Deploy"`, `sagex list run`, `sagex trigger fire Backup`. Output is a table by default and JSON with `--json`.
-- **A full-screen [terminal app](/sagecode/guides/terminal-app)**: run `sagex` on its own for a tree of your resources beside a terminal-style transcript, with live workflow graphs.
+- **A full-screen [terminal app](/sagecode/guides/terminal-app)**: run `sagex` on its own for a tree of your resources beside a terminal-style transcript, with live workflow graphs, and **[Sage](/sagecode/guides/sage)**, the AutoSage assistant: type a question without `!` and it answers, looks things up, and with your approval makes changes for you.
 
 ```sh
 sagex auth login              # approve this device in your browser
@@ -49,7 +49,9 @@ sagex                         # open the terminal app
 | [Trigger nodes](/docs/workflows/nodes-and-edges/trigger-nodes) (HTTP and schedule) | `trigger create`, `fire`, `poll`, `watch`, `invoke`, `enable`, `disable`, `regenerate` |
 | [Key Vault](/docs/key-vault) | `create`, `update`, `rename` and `delete` for vaults, servers and keys |
 | [Execution Logs](/docs/execution-logs) | `list run`, `show run --logs`, `copy run` |
-| [Autobot](/docs/autobot-intro) | Not yet: Autobot in the terminal arrives in SageCode v2. Until then, use it in the web app. |
+| [Autobot](/docs/autobot-intro) | **[Sage](/sagecode/guides/sage)**, the assistant in the terminal app: ask a question, and it looks things up and (with your approval) runs commands, edits files and runs shell commands. Conversations are saved |
+| Autobot's [BYO LLM keys](/docs/autobot/customizing#bring-your-own-llm-key) | `create`, `list`, `update`, `delete model` and `use model`. [Guide](/sagecode/guides/models) |
+| [Agent Dashboard](/docs/autobot/dashboard) | The **Sage Today** block in the terminal app, and `/usage` |
 
 The [Guides](/sagecode/guides/concepts) walk through each of these, and the [Command Reference](/sagecode/reference/commands) lists every command.
 
@@ -70,4 +72,5 @@ The [Guides](/sagecode/guides/concepts) walk through each of these, and the [Com
 
 1. [Install SageCode and sign in](/sagecode/getting-started/install) — about a minute.
 2. Learn the [core concepts](/sagecode/guides/concepts): naming resources, your workspace, output and exit codes.
-3. Pick a guide: [scripts & workflows](/sagecode/guides/scripts-and-workflows), [triggers](/sagecode/guides/triggers), [Key Vault](/sagecode/guides/key-vault), [runs & logs](/sagecode/guides/runs-and-logs) or [CI/CD](/sagecode/guides/ci-cd).
+3. Open the terminal app (`sagex`) and [ask Sage](/sagecode/guides/sage) something.
+4. Pick a guide: [scripts & workflows](/sagecode/guides/scripts-and-workflows), [triggers](/sagecode/guides/triggers), [Key Vault](/sagecode/guides/key-vault), [runs & logs](/sagecode/guides/runs-and-logs) or [CI/CD](/sagecode/guides/ci-cd).

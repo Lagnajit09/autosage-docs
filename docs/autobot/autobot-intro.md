@@ -61,7 +61,11 @@ From the **left navigation**, click **Autobot**. You'll land on the chat surface
 - **Start a new chat** — type into the input at the bottom. Your first message creates a new thread, and the thread title is auto-generated from your prompt.
 - **Open an existing chat** — pick one from the **History** panel on the left.
 
-There are two Autobot entries in the left navigation: **Autobot** (the chat surface) and **Autobot Dashboard** (your [usage analytics](/docs/autobot/dashboard)).
+There are two entries in the left navigation: **Autobot** (the chat surface) and **Agent Dashboard** (your [usage analytics](/docs/autobot/dashboard) for Autobot and for Sage in SageCode).
+
+:::tip Prefer the terminal?
+[Sage](/sagecode/guides/sage) is the same kind of assistant inside the SageCode terminal app. It uses the same BYO models and shares the daily free allowance.
+:::
 
 ### 2. Ask for what you want
 
@@ -109,5 +113,5 @@ Autobot generates first drafts. Review a script body before running it, and open
 | [Workflow actions](/docs/autobot/autobot-workflow)   | How Autobot drafts, saves, and runs workflow graphs.                                                              |
 | [Execution copilot](/docs/autobot/execution-copilot) | Running, watching, investigating, and fixing runs — modes, the Run Panel, and password safety.                    |
 | [Customizing & LLM keys](/docs/autobot/customizing)  | Tone, expertise, language, custom instructions, per-thread overrides, and connecting your own provider key (BYO). |
-| [The Autobot Dashboard](/docs/autobot/dashboard)     | Usage buckets, model breakdown, and your remaining quota.                                                         |
+| [The Agent Dashboard](/docs/autobot/dashboard)       | Usage buckets for Autobot and SageCode, model breakdown, and your remaining quota.                                |
 | [Limits & Privacy](/docs/autobot/limits-and-privacy) | Quotas, rate limits, privacy, security, and troubleshooting.                                                      |

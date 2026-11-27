@@ -48,7 +48,7 @@ This is useful when you want a specific behavior for one project without changin
 
 ## Bring your own LLM key (BYO) {#bring-your-own-llm-key}
 
-By default, Autobot runs on a **shared AutoSage admin pool** (Gemini / Groq / OpenRouter). That pool has a **daily quota per user** — the [Autobot Dashboard](/docs/autobot/dashboard) shows your current `used / limit`. When you hit the cap, the chat surface tells you and points you here.
+By default, Autobot runs on a **shared AutoSage admin pool** (Gemini / Groq / OpenRouter). That pool has a **daily quota per user**, shared with [Sage](/sagecode/guides/sage) in SageCode — the [Agent Dashboard](/docs/autobot/dashboard) shows your current `used / limit`. When you hit the cap, the chat surface tells you and points you here.
 
 From **Customize → LLM Configurations**, you can connect **your own provider key** so your conversations don't touch the shared quota at all.
 
@@ -62,7 +62,7 @@ From **Customize → LLM Configurations**, you can connect **your own provider k
 ### Setting up a BYO config
 
 1. Open **Customize → LLM Configurations → Add new**.
-2. Pick a **provider**: Gemini, Groq, OpenRouter, Anthropic, OpenAI, Azure OpenAI, or a **custom OpenAI-compatible endpoint**.
+2. Pick a **provider**: Gemini, Groq, OpenRouter, Anthropic, OpenAI, Azure OpenAI, NVIDIA NIM, or a **custom OpenAI-compatible endpoint**.
 3. Paste your **API key**.
 4. Optionally set this config as your **default**.
 
@@ -70,6 +70,10 @@ Once a BYO key is the default, **every chat turn uses it** — those turns are u
 
 :::info Your key is encrypted at rest
 Your API key is stored **encrypted at rest** (Fernet — the same encryption AutoSage uses for [Vault](/docs/key-vault) credentials). It's decrypted only in-memory at chat time, is **never logged**, and is **never returned to the browser in plaintext**.
+:::
+
+:::tip From the terminal
+[SageCode](/sagecode/guides/models) manages the same configs: `sagex create model` adds one (the key at a hidden prompt), and `sagex use model <name>` makes it the default. The default applies to both Autobot and [Sage](/sagecode/guides/sage), the assistant in the terminal app.
 :::
 
 ### Managing multiple configs
@@ -89,7 +93,7 @@ Some settings — particularly which LLM a chat uses — are **locked in when a 
 
 ## What's next
 
-- [The Autobot Dashboard](/docs/autobot/dashboard) — see your admin vs BYO token split and how close you are to the quota.
+- [The Agent Dashboard](/docs/autobot/dashboard) — see your admin vs BYO token split and how close you are to the quota.
 - [Execution copilot](/docs/autobot/execution-copilot) — what a BYO key unlocks: running and fixing automation from chat.
 - [Chat interface](/docs/autobot/chat-interface) — where thread settings and the Customize modal live.
 - [Limits & Privacy](/docs/autobot/limits-and-privacy) — the quotas BYO lets you sidestep.

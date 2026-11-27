@@ -12,19 +12,21 @@ Run `sagex` with no arguments to open the full-screen terminal app. It's the sam
 sagex
 ```
 
-![The SageCode terminal app: workflows, scripts, vault items, recent runs and triggers on the left, and a live workflow run drawn as a graph on the right](/img/sagecode/terminal-app.svg)
+![The SageCode terminal app: workflows, scripts, vault items, recent runs, triggers and the Sage Today block on the left; a live workflow run drawn as a graph and a reply from Sage on the right](/img/sagecode/terminal-app.svg)
 
 ## Layout
 
-- **Left: your resources.** Workflows, Scripts, Vault, your most recent Runs (with ✓ / ✗ / ⟳ status) and Triggers (● on / ○ off), loaded from your AutoSage account.
-- **Right: a terminal-style transcript.** Start a line with `!` to run any command, such as `!sagex run workflow Deploy` or `!git status`. Output streams in live, and workflow runs draw a live node graph as they go.
+- **Left: your resources.** Workflows, Scripts, Vault, your most recent Runs (with ✓ / ✗ / ⟳ status) and Triggers (● on / ○ off), loaded from your AutoSage account. At the bottom, the **Sage Today** block shows today's Sage requests and tokens, the model in use and the free requests left.
+- **Right: a terminal-style transcript.** Start a line with `!` to run any command, such as `!sagex run workflow Deploy` or `!git status`. Output streams in live, and workflow runs draw a live node graph as they go. Type a line **without** `!` to ask [Sage](/sagecode/guides/sage).
 
 ## Keys
 
 | Key | What it does |
 |---|---|
 | `!` + command | Run a command (any shell command, or a `sagex` command) |
-| `Esc` | Stop the running command |
+| A line without `!` | Ask [Sage](/sagecode/guides/sage) |
+| `/` + command | `/permissions`, `/sessions`, `/new`, `/model`, `/usage` (see [Sage](/sagecode/guides/sage#slash-commands)) |
+| `Esc` | Stop the running command, or Sage's reply |
 | `↑` / `↓` | Recall earlier commands |
 | `F3` | Switch the left panel between your **server resources** and your **local workspace** folder, where you can also change the workspace path |
 | `F2` | Switch the shell your commands run in: PowerShell, cmd and WSL on Windows; bash and sh elsewhere |
@@ -37,6 +39,6 @@ sagex
 - **Full-screen programs** such as `vim`, `top` or `less` need a real terminal, so the transcript doesn't run them. Use a normal terminal window for those.
 - **Each terminal-app session counts as one command** in your session's [activity](/sagecode/getting-started/sessions-and-tokens#what-counts-as-activity).
 
-:::info Autobot in the terminal is coming
-Typing a line without `!` is reserved for Autobot, which arrives in the terminal in **SageCode v2**: chat, generate, run and fix, with your last command's output as context. Until then, [Autobot](/docs/autobot-intro) is in the web app.
+:::tip Ask Sage
+Type a line without `!` and **Sage**, the AutoSage assistant, answers. It looks things up for you and, with your approval, runs sagex commands, edits files in your workspace and runs shell commands. Your last command's output comes along as context, so *"why did that fail?"* just works. See [Sage, Your Assistant](/sagecode/guides/sage).
 :::

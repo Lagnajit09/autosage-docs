@@ -28,7 +28,7 @@ At the top are your totals: **active sessions**, **commands run** and **runs sta
 | Detail | What it is |
 |---|---|
 | **Name** | The machine's hostname, or the name you gave an access token. Tokens carry a **CI token** badge. |
-| **System and version** | The operating system and SageCode version it last used, e.g. `Windows 11 · v1.1.0`. |
+| **System and version** | The operating system and SageCode version it last used, e.g. `Windows 11 · v2.0.0`. |
 | **IP address** | Where it last connected from. |
 | **Key ending** | The last four characters of its key, e.g. `sgx_…VphY`, to tell sessions apart. The full key is never shown again. |
 | **Activity** | Commands run, runs started, and the last command, e.g. `run workflow`. |

@@ -18,7 +18,7 @@ If you haven't signed up yet, start with [Create your account](/docs/#create-you
 
 The dashboard is what you land on after signing in. It gives you a high-level view of your account:
 
-- **Autobot — today**: your Autobot requests, tokens and quota used since 00:00 UTC, with a link to the full [Autobot Dashboard](/docs/autobot/dashboard).
+- **Autobot — today**: your Autobot requests, tokens and quota used since 00:00 UTC, with a link to the full [Agent Dashboard](/docs/autobot/dashboard).
 - **Totals** for your workflows, scripts and executions, with this month's activity.
 - **Recent workflows and scripts**, and your **recent executions** with their status.
 - On the right: **[SageCode](/sagecode/)** (an install prompt, or your connected devices once you've signed in from the terminal), **Autobot**, and your **plan**, with an Upgrade to Pro shortcut on the Free plan.
@@ -102,7 +102,7 @@ The **Library** is a catalog of pre-built workflows, nodes, and scripts curated 
 
 ## SageCode
 
-**SageCode** is the AutoSage command line. Install it once and run `sagex` to build and run workflows, scripts, webhooks and schedules from your terminal or a CI pipeline, signed in with the same account. Run `sagex` on its own for a full-screen terminal app.
+**SageCode** is the AutoSage command line. Install it once and run `sagex` to build and run workflows, scripts, webhooks and schedules from your terminal or a CI pipeline, signed in with the same account. Run `sagex` on its own for a full-screen terminal app, where you can ask [Sage](/sagecode/guides/sage), the AutoSage assistant, to look things up and (with your approval) run commands and edit files for you.
 
 ![The SageCode terminal app: workflows, scripts, vault items, recent runs and triggers on the left, and a live workflow run drawn as a graph on the right](/img/sagecode/terminal-app.svg)
 

@@ -82,7 +82,7 @@ The **History** panel lists your active threads, newest first. Each row has a `â
 
 Archiving doesn't delete. Archived threads stick around so you can revisit decisions or copy a turn into a new chat.
 
-- Open the **[Autobot Dashboard](/docs/autobot/dashboard)** and click **View archived chats**.
+- Open the **[Agent Dashboard](/docs/autobot/dashboard)** and click **View archived chats**.
 - From the archived view, each thread can be **Unarchived** (returns it to History) or **Deleted**.
 - You can still **open** an archived thread to read it, but you **can't send new messages** to it. The chat surface shows a read-only banner with an **Unarchive** button â€” click it to resume the conversation.
 
