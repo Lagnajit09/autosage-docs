@@ -50,7 +50,7 @@ This is useful when you want a specific behavior for one project without changin
 
 By default, Autobot runs on a **shared AutoSage admin pool** (Gemini / Groq / OpenRouter). That pool has a **daily quota per user**, shared with [Sage](/sagecode/guides/sage) in SageCode — the [Agent Dashboard](/docs/autobot/dashboard) shows your current `used / limit`. When you hit the cap, the chat surface tells you and points you here.
 
-From **Customize → LLM Configurations**, you can connect **your own provider key** so your conversations don't touch the shared quota at all.
+From **Customize → LLM Keys**, you can connect **your own provider key** so your conversations don't touch the shared quota at all.
 
 ### Why use BYO?
 
@@ -61,38 +61,28 @@ From **Customize → LLM Configurations**, you can connect **your own provider k
 
 ### Setting up a BYO config
 
-1. Open **Customize → LLM Configurations → Add new**.
-2. Pick a **provider**: Gemini, Groq, OpenRouter, Anthropic, OpenAI, Azure OpenAI, NVIDIA NIM, or a **custom OpenAI-compatible endpoint**.
-3. Paste your **API key**.
-4. Optionally set this config as your **default**.
+Open **Customize → LLM Keys → Add new**, pick a provider (Gemini, Groq, OpenRouter, Anthropic, OpenAI, Azure OpenAI, NVIDIA NIM or a custom OpenAI-compatible endpoint), type the model id and paste your API key. Optional **Context Window** and **Max Output** fields tell Autobot how big the model is. Your key is **encrypted at rest** and never sent back to the browser.
 
-Once a BYO key is the default, **every chat turn uses it** — those turns are uncapped by AutoSage's quota and don't share usage with the shared pool.
+The full guide — model id formats, what the two limit fields do, choosing a model that works well with Autobot, and the terminal commands — is on **[Personal models (BYO)](/docs/autobot/personal-models)**.
 
-:::info Your key is encrypted at rest
-Your API key is stored **encrypted at rest** (Fernet — the same encryption AutoSage uses for [Vault](/docs/key-vault) credentials). It's decrypted only in-memory at chat time, is **never logged**, and is **never returned to the browser in plaintext**.
-:::
+## Summarizer model
 
-:::tip From the terminal
-[SageCode](/sagecode/guides/models) manages the same configs: `sagex create model` adds one (the key at a hidden prompt), and `sagex use model <name>` makes it the default. The default applies to both Autobot and [Sage](/sagecode/guides/sage), the assistant in the terminal app.
-:::
-
-### Managing multiple configs
-
-You can have **multiple BYO configs** and switch the default at any time — for example, one for Anthropic and one for a self-hosted endpoint.
-
-- **Switching the default** changes which config new chats use.
-- **Deleting the config that's currently your default** falls back to the shared admin pool automatically — you won't be left without a working setup.
+**Customize → Personalization → Summarizer Model** picks the model that condenses older messages in long chats. **Automatic** uses a small free model on free chats and your own model on chats that use one. See [Long chats & summaries](/docs/autobot/long-chats-and-summaries) and [choosing a Summarizer model](/docs/autobot/personal-models#summarizer-model).
 
 :::info Connecting a key unlocks execution mode
 [Execution mode](/docs/autobot/execution-copilot) — running scripts and workflows from chat — is only available on your own key, never the shared admin pool. As soon as you've connected and defaulted a BYO config, the execution mode becomes available in the chat. See [the execution quota](/docs/autobot/limits-and-privacy#execution-quota).
 :::
 
-## A note on existing threads
+## When changes apply
 
-Some settings — particularly which LLM a chat uses — are **locked in when a thread is created**. If you change a global default (tone, expertise, or your default BYO config), **start a new chat** to pick it up. Existing threads keep the configuration that was active when they began.
+Changes apply from your **next message**, in new and existing chats alike — Autobot reads your settings each time it answers:
+
+- **Tone, expertise, language and custom instructions** apply to every chat straight away.
+- **Which model a chat uses**: a chat that has its own model picked (in the model picker above the message box, or in Thread settings) keeps it. Every other chat follows your current **default** — so switching the default switches those chats too.
 
 ## What's next
 
+- [Personal models (BYO)](/docs/autobot/personal-models) — the full guide to your own provider keys.
 - [The Agent Dashboard](/docs/autobot/dashboard) — see your admin vs BYO token split and how close you are to the quota.
 - [Execution copilot](/docs/autobot/execution-copilot) — what a BYO key unlocks: running and fixing automation from chat.
 - [Chat interface](/docs/autobot/chat-interface) — where thread settings and the Customize modal live.

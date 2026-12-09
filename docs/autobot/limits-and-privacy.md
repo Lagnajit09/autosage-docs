@@ -1,5 +1,5 @@
 ---
-sidebar_position: 8
+sidebar_position: 11
 title: Limits & Privacy
 description: Autobot's quotas and rate limits, how your data and credentials are protected, and how to troubleshoot common issues.
 ---
@@ -18,7 +18,8 @@ Most of these limits are invisible in normal use — they only fire if something
 | **Execution quota** | per user / day | Bounds real compute — how many runs you launch from chat. Applies even on BYO. See [below](#execution-quota). |
 | **Burst rate** | 30 requests / minute | Catches runaway clients. Per user. |
 | **Sustained rate** | 500 requests / day | Catches scripted abuse. Per user. |
-| **Tool-call rounds per turn** | 10 | Stops the model looping forever on one message. A typical multi-step turn ("create a workflow with 3 scripts") is 5–6 rounds. |
+| **Tool-call rounds per turn** | 10 | Stops the model looping forever on one message. A typical multi-step turn ("create a workflow with 3 scripts") is 5–6 rounds. On the last round Autobot wraps up — what it did, what's left — and asks whether to continue ([details](/docs/autobot/long-chats-and-summaries#when-one-message-needs-many-steps)). |
+| **Summarize button** | once a minute per chat | A click on a free model uses one daily message; automatic summaries never do. See [Long chats & summaries](/docs/autobot/long-chats-and-summaries). |
 | **Per-tool timeout** | 30 s read · up to ~10 min run | Read/write tools cap at 30 s; run tools (launching a workflow or script) get a longer ceiling because real execution takes time. |
 
 If you hit the **admin daily quota**, the chat surface tells you and prompts you to set up a [BYO key](/docs/autobot/customizing#bring-your-own-llm-key). All other limits are normally invisible.
@@ -76,16 +77,31 @@ For a runtime password, the value travels straight from your browser to the serv
 The analytics endpoint is briefly unreachable. Refresh the page in a minute. The chat itself still works.
 
 **The assistant says I've hit my daily quota.**
-You've used your share of the shared admin pool for today. Either wait until **00:00 UTC** for the counter to reset, or connect your own LLM key in **Customize → LLM Configurations**. See [BYO](/docs/autobot/customizing#bring-your-own-llm-key).
+You've used your share of the shared admin pool for today. Either wait until **00:00 UTC** for the counter to reset, or connect your own LLM key in **Customize → LLM Keys**. See [BYO](/docs/autobot/customizing#bring-your-own-llm-key).
 
 **I can't find the execution-mode button / it says execution requires BYO.**
-[Execution mode](/docs/autobot/execution-copilot) is only available with your own [LLM key](/docs/autobot/customizing#bring-your-own-llm-key) connected. Add one in **Customize → LLM Configurations** and set it as your default, then start (or continue in) a chat — the execution mode becomes available.
+[Execution mode](/docs/autobot/execution-copilot) is only available with your own [LLM key](/docs/autobot/customizing#bring-your-own-llm-key) connected. Add one in **Customize → LLM Keys** and set it as your default, then start (or continue in) a chat — the execution mode becomes available.
 
 **Autobot says I've hit my execution limit.**
 That's the [execution quota](#execution-quota) — separate from the LLM quota, it caps how many runs you launch per day (even on BYO). It resets daily. Until then, run from the [Run button](/docs/workflows/workflow-execution) in the UI, which isn't subject to it.
 
 **A workflow asks me to fill in a password before it runs.**
 That workflow has a runtime password parameter, so Autobot uses the [secure side-channel](/docs/autobot/execution-copilot#secure-password-side-channel): fill the form above your message box and click **Run securely**. The secret goes straight to the server, never through Autobot. The form expires after a few minutes — if it does, just ask to run again.
+
+**Autobot stopped and asked whether to continue.**
+The task needed more than the 10 tool rounds one message may take. Its last reply says what's done and what's left — reply **"continue"** to carry on.
+
+**Summarize says "summarized moments ago" or "already being made".**
+A chat can be summarized once a minute, and one summary runs at a time (an automatic one may already be in progress). Wait a minute and try again.
+
+**Summarize says it couldn't summarize, or the summary couldn't be saved.**
+The summarizer model failed or took too long. Your chat is unchanged — try again shortly. If it keeps happening on a slow "thinking" model, pick a faster [Summarizer model](/docs/autobot/personal-models#summarizer-model).
+
+**Replies stop mid-sentence on my personal model.**
+Its **Max Output** may be set too low. Raise or clear it in [Customize → LLM Keys](/docs/autobot/personal-models#context-window-and-max-output).
+
+**My provider returns a "context length" / "too many tokens" error.**
+The model's **Context Window** is probably set higher than the model really accepts. Correct it (or clear it to let Autobot detect it) in [Customize → LLM Keys](/docs/autobot/personal-models#context-window-and-max-output).
 
 **A tool call fails with "permission denied" or "not found".**
 Autobot is acting under your account. If you can't access a resource through the normal UI (script, workflow, vault), Autobot can't either. Make sure the resource exists and is owned by you.
@@ -94,7 +110,7 @@ Autobot is acting under your account. If you can't access a resource through the
 Your network may have closed the connection, or your sign-in session expired during a long tool-using turn. Refresh the page (or close and reopen the chat) and re-ask. The partial assistant message is dropped — only completed turns persist.
 
 **The model picked the wrong provider / model.**
-Open Customize, set the [BYO config](/docs/autobot/customizing#bring-your-own-llm-key) you want as the **default**, and start a **new** chat. Existing threads stick with the provider that was active when they were created.
+Pick the model you want in the **model picker** above the message box — it applies to that chat from your next message. To change it for every chat that hasn't picked its own, set a different **Default Model** in Customize → Personalization. See [Personal models](/docs/autobot/personal-models).
 
 **Generated workflow has the wrong trigger.**
 Open it in the [workflow builder](/docs/workflows/workflow-editor-guide) and edit the trigger node, or ask Autobot in the same chat — *"change the trigger to a webhook"* — and it'll edit the workflow in place.

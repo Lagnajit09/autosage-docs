@@ -74,6 +74,8 @@ In the terminal app, `/model` lists your models with the one in use marked, and 
 
 `update model` keeps the stored key unless you pass `--new-key` or `--key-file`. Deleting the model in use switches Sage and Autobot back to the free models.
 
+A model's optional **Context Window** and **Max Output**, and the **Summarizer model** for Autobot's long chats, are set in the web app (**Customize** in Autobot) — see [Personal models](/docs/autobot/personal-models#context-window-and-max-output). Max Output also caps the length of Sage's replies on that model.
+
 ## What Sage can do with your models
 
 Sage can **list** your models and, after you approve it on an approval card, **switch** which one is in use. It can never add a model or change a key: those commands aren't available to it.

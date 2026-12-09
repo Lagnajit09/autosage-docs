@@ -42,7 +42,7 @@ When Autobot does something beyond talking — reading your library, creating a 
 
 The result of the tool appears immediately after the badge, and then Autobot continues its reply. This makes its actions transparent: you always know _what_ it touched and _when_, rather than getting a finished artifact with no trace of how it got there.
 
-A single message can trigger several tool calls in a row (for example, "create a workflow with three scripts" might list your scripts, create each one, then assemble the workflow). Each one shows its own badge. There's a built-in ceiling on how many rounds one message can take — see [Limits](/docs/autobot/limits-and-privacy#limits-and-quotas).
+A single message can trigger several tool calls in a row (for example, "create a workflow with three scripts" might list your scripts, create each one, then assemble the workflow). Each one shows its own badge. There's a built-in ceiling on how many rounds one message can take — when it's reached, Autobot sums up what it did and asks whether to continue. See [Limits](/docs/autobot/limits-and-privacy#limits-and-quotas).
 
 ## Modes
 
@@ -59,6 +59,23 @@ Research and Generation are available to everyone. **Execution mode is gated** �
 :::tip Pick the lowest mode that does the job
 Staying in Research or Generation when you're only reading or drafting keeps you well clear of anything that touches real servers. Switch up to Execution deliberately, when you actually want to run something.
 :::
+
+## The message box
+
+Besides the text field, the message box holds a few controls, left to right:
+
+| Control | What it does |
+| --- | --- |
+| **Mode selector** | Research / Generation / Execution — see [Modes](#modes). |
+| **Summarize** (stacked-lines icon) | Condenses everything but your latest message and reply into a summary. Shown once a chat has two exchanges. See [Long chats & summaries](/docs/autobot/long-chats-and-summaries). |
+| **/** | Pick an action — *Create workflow*, *Run script*, *Investigate a failed run*… Typing `/` at the start of a word opens the same menu. |
+| **@** (type it) | Mention a specific workflow, script, server or credential, so Autobot uses its exact id. |
+
+Both `/` and `@` make answers faster and cheaper — see [Tokens & efficient use](/docs/autobot/tokens-and-efficiency#habits-that-save-tokens-and-get-better-answers). The **model picker** above the box chooses which model this chat uses.
+
+## Long chats
+
+In a long chat, older messages are condensed into a summary so every reply stays fast and affordable. A **summary block** marks the spot — *"Earlier messages summarized · ~18.4k tokens freed"* — and **View** shows what Autobot remembers. Everything is still visible to you. See [Long chats & summaries](/docs/autobot/long-chats-and-summaries).
 
 ## Threads, history, and archive
 
@@ -82,7 +99,7 @@ The **History** panel lists your active threads, newest first. Each row has a `�
 
 Archiving doesn't delete. Archived threads stick around so you can revisit decisions or copy a turn into a new chat.
 
-- Open the **[Agent Dashboard](/docs/autobot/dashboard)** and click **View archived chats**.
+- Open the **[Agent Dashboard](/docs/autobot/dashboard)** and click **Archived chats** at the top of the page.
 - From the archived view, each thread can be **Unarchived** (returns it to History) or **Deleted**.
 - You can still **open** an archived thread to read it, but you **can't send new messages** to it. The chat surface shows a read-only banner with an **Unarchive** button — click it to resume the conversation.
 

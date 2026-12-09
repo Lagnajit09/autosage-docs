@@ -22,7 +22,7 @@ The **Dashboard** is the page you land on after signing in, and the first item i
 
 ## Autobot — today
 
-The strip at the top shows your [Autobot](/docs/autobot-intro) usage since **00:00 UTC**: **requests**, **tokens**, and your **quota** — how many of today's chat turns on the shared AI key you've used. Click **View Agent Dashboard** for the [Agent Dashboard](/docs/autobot/dashboard), with 7-day and all-time history for Autobot and SageCode.
+The strip at the top shows your [Autobot](/docs/autobot-intro) usage since **00:00 UTC**: **requests**, **tokens**, and your **quota** — how many of today's chat turns on the shared AI key you've used. Here **requests** counts model calls (one per tool round). Click **View Agent Dashboard** for the [Agent Dashboard](/docs/autobot/dashboard): today, 7-day, 30-day and all-time usage for Autobot and SageCode, every message you sent today with its cost and tools, and per-tool statistics.
 
 If the strip says **"Stats unavailable"**, the analytics service is briefly unreachable; Autobot itself still works.
 
